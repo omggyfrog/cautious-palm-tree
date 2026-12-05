@@ -1,0 +1,171 @@
+{
+	"geode": "6.1.0",
+	"gd": {
+		"win": "2.2091",
+		"android": "2.2091",
+		"mac": "2.2091",
+		"ios": "2.2091"
+	},
+	"id": "yourname.frame-buffer",
+	"name": "Frame Buffer",
+	"version": "v1.1.0",
+	"developer": "YourName",
+	"description": "Holds early clicks and releases until the frame-perfect moment.",
+	"settings": {
+		"general-title": {
+			"type": "title",
+			"name": "General"
+		},
+		"enabled": {
+			"name": "Enable Frame Buffer",
+			"description": "Turn the buffer on or off without restarting the game.",
+			"type": "bool",
+			"default": true
+		},
+		"window": {
+			"name": "Buffer window (frames)",
+			"description": "How early an input can be and still get moved onto the frame-perfect timing. One frame is one physics step: 240 frames = 1 second, 360 = 1.5 seconds.",
+			"type": "int",
+			"default": 6,
+			"min": 1,
+			"max": 360,
+			"control": {
+				"slider": true,
+				"arrows": true,
+				"big-arrows": true,
+				"big-arrow-step": 24,
+				"input": true
+			},
+			"enable-if": "enabled"
+		},
+		"lookahead": {
+			"name": "Lookahead (frames)",
+			"description": "How far ahead the mod checks for a crash after your input (240 frames = 1 second, max 1.5 seconds). The check assumes you keep holding (or keep letting go) for the whole lookahead, so values longer than your usual holds make the buffer step in less often, and long values use more CPU.",
+			"type": "int",
+			"default": 24,
+			"min": 6,
+			"max": 360,
+			"control": {
+				"slider": true,
+				"arrows": true,
+				"big-arrows": true,
+				"big-arrow-step": 24,
+				"input": true
+			},
+			"enable-if": "enabled"
+		},
+		"auto-lookahead": {
+			"name": "Match lookahead to your rhythm",
+			"description": "Shortens the lookahead while you spam, based on how long your recent holds and releases lasted. The lookahead setting becomes the upper limit. Keep this on if you raise the lookahead.",
+			"type": "bool",
+			"default": true,
+			"enable-if": "enabled"
+		},
+		"clicks-title": {
+			"type": "title",
+			"name": "Buffer early clicks in"
+		},
+		"press-cube": {
+			"name": "Cube",
+			"type": "bool",
+			"default": true,
+			"enable-if": "enabled"
+		},
+		"press-ship": {
+			"name": "Ship",
+			"type": "bool",
+			"default": true,
+			"enable-if": "enabled"
+		},
+		"press-ball": {
+			"name": "Ball (experimental)",
+			"type": "bool",
+			"default": false,
+			"enable-if": "enabled"
+		},
+		"press-ufo": {
+			"name": "UFO",
+			"type": "bool",
+			"default": true,
+			"enable-if": "enabled"
+		},
+		"press-wave": {
+			"name": "Wave",
+			"type": "bool",
+			"default": true,
+			"enable-if": "enabled"
+		},
+		"press-robot": {
+			"name": "Robot",
+			"type": "bool",
+			"default": true,
+			"enable-if": "enabled"
+		},
+		"press-spider": {
+			"name": "Spider (experimental)",
+			"type": "bool",
+			"default": false,
+			"enable-if": "enabled"
+		},
+		"press-swing": {
+			"name": "Swing (experimental)",
+			"type": "bool",
+			"default": false,
+			"enable-if": "enabled"
+		},
+		"releases-title": {
+			"type": "title",
+			"name": "Buffer early releases in"
+		},
+		"release-wave": {
+			"name": "Wave",
+			"description": "If you let go too early, keep holding until the gap is cleared.",
+			"type": "bool",
+			"default": true,
+			"enable-if": "enabled"
+		},
+		"release-ship": {
+			"name": "Ship",
+			"description": "If you let go too early, keep holding until the gap is cleared.",
+			"type": "bool",
+			"default": true,
+			"enable-if": "enabled"
+		},
+		"release-robot": {
+			"name": "Robot",
+			"description": "Keep a robot jump going if you let go before the gap is cleared.",
+			"type": "bool",
+			"default": false,
+			"enable-if": "enabled"
+		},
+		"other-title": {
+			"type": "title",
+			"name": "Other"
+		},
+		"platformer": {
+			"name": "Use in platformer levels",
+			"description": "Also buffer jumps in platformer levels.",
+			"type": "bool",
+			"default": false,
+			"enable-if": "enabled"
+		},
+		"safe-mode": {
+			"name": "Safe mode",
+			"description": "Don't save progress or completions for attempts where the buffer moved at least one of your inputs. Attempts where it never stepped in save normally.",
+			"type": "bool",
+			"default": true
+		},
+		"status-label": {
+			"name": "Show status label",
+			"description": "Small corner text that shows whether the buffer is ready and how many frames it held your last input. Useful for testing.",
+			"type": "bool",
+			"default": false
+		},
+		"debug-log": {
+			"name": "Debug logging",
+			"description": "Write buffer decisions and prediction mismatches to the Geode log.",
+			"type": "bool",
+			"default": false
+		}
+	}
+}
